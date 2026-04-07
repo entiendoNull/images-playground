@@ -20,7 +20,7 @@
 
 ## Before the Interview
 
-Please make sure you have the app building and running successfully on an [iOS Simulator](https://docs.expo.dev/workflow/ios-simulator/) and/or [Android Emulator](https://docs.expo.dev/workflow/android-studio-emulator/) before we meet.
+Please make sure you have the app running successfully on an [iOS Simulator](https://docs.expo.dev/workflow/ios-simulator/) and/or [Android Emulator](https://docs.expo.dev/workflow/android-studio-emulator/) before we meet.
 
 Further instructions will be provided during the interview itself, so there's no need to prepare anything beyond having the app up and running.
 
