@@ -15,7 +15,7 @@ import { MetadataRow } from "@/components/metadata-row";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { Colors, Fonts } from "@/constants/theme";
 import { useGallery } from "@/contexts/gallery-context";
-import { formatFileSize, formatShutterSpeed } from "@/lib/format";
+import { formatFileSize, formatShutterSpeed, parseExifDate } from "@/lib/format";
 
 export default function ImageDetail() {
   const { id, variant = "gallery" } = useLocalSearchParams<{
@@ -45,19 +45,14 @@ export default function ImageDetail() {
 
   const exif = image.exif;
 
-  const formattedDate = exif?.DateTimeOriginal
-    ? new Date(exif.DateTimeOriginal).toLocaleDateString("en-US", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : new Date(image.addedAt).toLocaleDateString("en-US", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      });
+  const parsedDate =
+    parseExifDate(exif?.DateTimeOriginal) ?? new Date(image.addedAt);
+  const formattedDate = parsedDate.toLocaleDateString("en-US", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 
   const dimensions =
     image.width && image.height ? `${image.width} x ${image.height}` : null;
