@@ -18,6 +18,20 @@ const MAPPING = {
   'paperplane.fill': 'send',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
+  'photo.on.rectangle.angled': 'photo-library',
+  'star.fill': 'star',
+  'star': 'star-border',
+  'star.slash': 'star-border',
+  'plus': 'add',
+  'trash': 'delete',
+  'calendar': 'calendar-today',
+  'xmark': 'close',
+  'camera': 'camera-alt',
+  'ruler': 'straighten',
+  'doc': 'insert-drive-file',
+  'timer': 'timer',
+  'circle.circle': 'adjust',
+  'number': 'iso',
 } as IconMapping;
 
 /**
@@ -30,6 +44,7 @@ export function IconSymbol({
   size = 24,
   color,
   style,
+  weight: _weight,
 }: {
   name: IconSymbolName;
   size?: number;
