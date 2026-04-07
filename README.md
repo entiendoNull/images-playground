@@ -1,50 +1,27 @@
-# Welcome to your Expo app 👋
+# Image Playground
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Getting Started
 
-## Get started
+1. Clone the repository
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
+2. Install dependencies
 
    ```bash
-   npx expo start
+   bun install
    ```
 
-In the output, you'll find options to open the app in a
+3. Start the app
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   ```bash
+   bun start
+   ```
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+4. Once the dev server is running, press `i` to open the iOS simulator or `a` to open the Android emulator.
 
-## Get a fresh project
+## Before the Interview
 
-When you're ready, run:
+Please make sure you have the app building and running successfully on an [iOS Simulator](https://docs.expo.dev/workflow/ios-simulator/) and/or [Android Emulator](https://docs.expo.dev/workflow/android-studio-emulator/) before we meet.
 
-```bash
-npm run reset-project
-```
+Further instructions will be provided during the interview itself, so there's no need to prepare anything beyond having the app up and running.
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+If you run into any issues or have any questions, don't hesitate to reach out.

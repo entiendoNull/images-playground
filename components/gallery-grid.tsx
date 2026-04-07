@@ -3,7 +3,13 @@ import { ImageCard } from "@/components/image-card";
 import type { GalleryImage } from "@/contexts/gallery-context";
 import type { SymbolViewProps } from "expo-symbols";
 import { useCallback } from "react";
-import { FlatList, type ListRenderItem, StyleSheet, useWindowDimensions } from "react-native";
+import {
+  FlatList,
+  type ListRenderItem,
+  Platform,
+  StyleSheet,
+  useWindowDimensions,
+} from "react-native";
 
 const COLUMNS = 2;
 const HORIZONTAL_PADDING = 16;
@@ -45,7 +51,10 @@ export function GalleryGrid({
       numColumns={COLUMNS}
       keyExtractor={(item) => item.id}
       contentInsetAdjustmentBehavior="automatic"
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[
+        styles.content,
+        { paddingBottom: Platform.select({ ios: 0, android: 100 }) },
+      ]}
       columnWrapperStyle={images.length > 0 ? styles.row : undefined}
       renderItem={renderItem}
       ListEmptyComponent={
