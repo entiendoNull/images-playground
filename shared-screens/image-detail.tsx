@@ -1,7 +1,10 @@
 import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
+import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { useState } from "react";
 import {
+  ActivityIndicator,
   Platform,
   Pressable,
   ScrollView,
@@ -9,13 +12,16 @@ import {
   Text,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { MetadataRow } from "@/components/metadata-row";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { Colors, Fonts } from "@/constants/theme";
 import { useGallery } from "@/contexts/gallery-context";
-import { formatFileSize, formatShutterSpeed, parseExifDate } from "@/lib/format";
+import {
+  formatFileSize,
+  formatShutterSpeed,
+  parseExifDate,
+} from "@/lib/format";
 
 export default function ImageDetail() {
   const { id, variant = "gallery" } = useLocalSearchParams<{
@@ -23,10 +29,14 @@ export default function ImageDetail() {
     variant?: "gallery" | "favorites";
   }>();
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const { getImageById, toggleFavorite, removeImage } = useGallery();
 
   const image = getImageById(id);
+
+  const [manipulatedUri, setManipulatedUri] = useState<string | undefined>();
+  const [isManipulating, setIsManipulating] = useState<boolean>(true);
+
+  const displayUri = image?.uri ?? manipulatedUri;
 
   function goBackPressHandler() {
     router.back();
@@ -63,6 +73,27 @@ export default function ImageDetail() {
   const shutterSpeed = formatShutterSpeed(exif?.ExposureTime);
   const focalLength = exif?.FocalLength ? `${exif.FocalLength}mm` : null;
 
+  function handleRotate(degrees: number) {
+    if (!displayUri) return;
+    if (process.env.EXPO_OS === "ios") {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    }
+
+    setIsManipulating(true);
+
+    const context: any = ImageManipulator.manipulate(displayUri);
+    context.rotate(degrees);
+
+    const imageRef = context.renderAsync();
+    const result = imageRef.saveAsync({
+      compress: 0.8,
+      format: SaveFormat.JPEG,
+    });
+
+    setIsManipulating(false);
+    setManipulatedUri(result.uri);
+  }
+
   function handleToggleFavorite() {
     if (process.env.EXPO_OS === "ios") {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -97,7 +128,7 @@ export default function ImageDetail() {
       {/* Hero image section */}
       <View style={styles.imageSection}>
         <Image
-          source={{ uri: image.uri }}
+          source={{ uri: displayUri }}
           style={StyleSheet.absoluteFill}
           contentFit="cover"
           transition={300}
@@ -150,7 +181,39 @@ export default function ImageDetail() {
             </Pressable>
           )}
         </View>
+
+        {variant === "gallery" && (
+          <View style={styles.rotateOverlay}>
+            <Pressable
+              onPress={() => handleRotate(-90)}
+              style={({ pressed }) => [
+                styles.actionPill,
+                pressed && styles.overlayButtonPressed,
+              ]}
+            >
+              <IconSymbol name="rotate.left" size={18} color="#FFFFFF" />
+              <Text style={styles.actionPillText}>Rotate Left</Text>
+            </Pressable>
+
+            <Pressable
+              onPress={() => handleRotate(90)}
+              style={({ pressed }) => [
+                styles.actionPill,
+                pressed && styles.overlayButtonPressed,
+              ]}
+            >
+              <IconSymbol name="rotate.right" size={18} color="#FFFFFF" />
+              <Text style={styles.actionPillText}>Rotate Right</Text>
+            </Pressable>
+          </View>
+        )}
       </View>
+
+      {isManipulating && (
+        <View style={styles.loadingOverlay}>
+          <ActivityIndicator size="large" color={Colors.loader} />
+        </View>
+      )}
 
       {/* Metadata section */}
       <View style={styles.metadataSection}>
@@ -229,7 +292,17 @@ const styles = StyleSheet.create({
     right: 16,
     left: 16,
     flexDirection: "row",
+    flexWrap: "wrap",
     justifyContent: "flex-end",
+    gap: 10,
+  },
+  rotateOverlay: {
+    position: "absolute",
+    bottom: 16,
+    left: 0,
+    right: 0,
+    flexDirection: "row",
+    justifyContent: "center",
     gap: 10,
   },
   actionPill: {
@@ -256,6 +329,13 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     color: "#FFFFFF",
     fontFamily: Fonts?.sans,
+  },
+  loadingOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: "rgba(255,255,255,0)",
+    alignItems: "center",
+    justifyContent: "center",
+    zIndex: 2,
   },
   metadataSection: {
     padding: 16,

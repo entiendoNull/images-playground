@@ -11,6 +11,7 @@ export const Colors = {
   placeholder: '#F0F0F5',
   error: '#DC2626',
   favorite: '#FF9500',
+  loader: 'transparent',
 };
 
 export const Fonts = Platform.select({

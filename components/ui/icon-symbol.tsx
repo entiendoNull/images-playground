@@ -32,6 +32,8 @@ const MAPPING = {
   'timer': 'timer',
   'circle.circle': 'adjust',
   'number': 'iso',
+  'rotate.left': 'rotate-left',
+  'rotate.right': 'rotate-right',
 } as IconMapping;
 
 /**
